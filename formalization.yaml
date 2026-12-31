@@ -1,0 +1,111 @@
+version: "v0.4"
+
+project:
+  name: "Limiting Proportions of Fix-Free and Symmetric Prefix Length Spectra at a Fixed Kraft Sum"
+  description: >-
+    Lean 4 formalization of exponential convergence, strict separation, general q-ary
+    full-density characterization (including equivalence with the strict q-ary 3/4
+    conjecture and strict loss above 3/4), Kraft-equality boundary uniqueness for
+    symmetric prefix codes, first-palindrome capacity dichotomy, explicit Perron root
+    enclosures, and quantitative separation bounds for fixed-Kraft-sum length spectra.
+  authors:
+    - name: "Yuxiang Yang"
+      orcid: "0009-0006-9368-2558"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yuxiang Yang"
+      orcid: "0009-0006-9368-2558"
+
+classification:
+  arxiv:
+    - "cs.IT"
+    - "math.CO"
+  msc2020:
+    - "94A45"
+    - "05A16"
+    - "68R15"
+
+sources:
+  - type: "original-proof"
+    relationship: "other"
+    title: "Limiting Proportions of Fix-Free and Symmetric Prefix Length Spectra at a Fixed Kraft Sum"
+    authors:
+      - "Yuxiang Yang"
+    notes: "Companion Hexagon manuscript; formalization and paper were developed jointly."
+
+status:
+  scope: "Complete formalization of all four main results (Theorems 1.1-1.3 and Proposition 1.4)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - "agent"
+    - "manual"
+  spend_usd: 0
+  notes: >-
+    OpenAI Codex and Antigravity (Gemini) assisted with proof exploration, Lean 4
+    formalization, module-system refactoring, and exposition editing; all statements
+    and proofs were verified by Lean 4.29.1 and reviewed by the human author.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "author-reviewed"
+  reviewers:
+    - "Yuxiang Yang"
+  notes: "Independent referee, missing-citation, and 3-way fidelity audit completed prior to submission."
+
+alignment:
+  namespace: "FixFreeSpec"
+  statements:
+    - source: "Theorem 1.1 (exponential convergence & strict separation)"
+      lean: "FixFreeSpec.main_rates"
+      module: "Challenge"
+      status: "exact"
+      note: "Covers both cumulative and exact-size spectrum counts for all q >= 2 and attainable kappa in (0, 1)."
+    - source: "Theorem 1.1 (residue-class limits & half-Kraft density)"
+      lean: "FixFreeSpec.paper_main_residue_limits"
+      module: "Challenge"
+      status: "exact"
+      note: "Includes all residue classes mod (q - 1) and 2 * a <= q ^ s -> f = 1."
+    - source: "Theorem 1.2(i) (general q-ary pointwise full-density criterion)"
+      lean: "FixFreeSpec.full_density_criterion"
+      module: "Challenge"
+      status: "exact"
+      note: "Equivalence of cumulative/exact full density with strictBelow q a s."
+    - source: "Theorem 1.2(ii) (general q-ary strict 3/4 conjecture equivalence)"
+      lean: "FixFreeSpec.qary_three_quarters_criterion"
+      module: "Challenge"
+      status: "exact"
+      note: "Covers arbitrary q >= 2 and single-endpoint collapse for even q."
+    - source: "Theorem 1.2(iii) (strict rate loss above 3/4)"
+      lean: "FixFreeSpec.strict_loss_above_three_quarters"
+      module: "Challenge"
+      status: "exact"
+      note: "Two-layer obstruction forces f < 1 for every attainable kappa in (3/4, 1)."
+    - source: "Theorem 1.3 (Kraft-equality boundary for symmetric prefix codes)"
+      lean: "FixFreeSpec.unit_boundary_cumulative"
+      module: "Challenge"
+      status: "exact"
+      note: "Unique palindromic spectrum at kappa = 1 and P_m^<= / F_m^<= -> 0."
+    - source: "Proposition 1.4(i) (first-palindrome capacity dichotomy)"
+      lean: "FixFreeSpec.pal_capacity_dichotomy"
+      module: "Challenge"
+      status: "exact"
+      note: "Exact B_2 = 1/2 and S_2(k) = 1 vs B_q <= 2/(q(q-1)), B_q < 1/q, S_q(k) < 1 for q >= 3."
+    - source: "Proposition 1.4(ii) (explicit Perron root enclosures)"
+      lean: "FixFreeSpec.perron_root_enclosures"
+      module: "Challenge"
+      status: "exact"
+      note: "1/2 < rho_q < 61/100 for all q >= 2 and 27/50 < rho_2 < 61/100."
+    - source: "Proposition 1.4(iii) (quantitative separation lower bound)"
+      lean: "FixFreeSpec.quantitative_ratio_gap"
+      module: "Challenge"
+      status: "exact"
+      note: "Marker-wrapping lower bound on f(q, kappa) - p(q, kappa)."
+
+acknowledgements: >-
+  Built on Mathlib (v4.29.1) and Lean 4.29.1.
