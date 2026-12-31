@@ -3,7 +3,7 @@
 <!-- Palomar badge placeholder: insert after registration -->
 <!-- Palomar Registry ID: PALOMAR-YYYY-MM-DD-NNNNNN v1 -->
 
-Standalone Lean 4 (v4.29.1) formalization accompanying the paper *"Limiting Proportions of Fix-Free and Symmetric Prefix Length Spectra at a Fixed Kraft Sum"*.
+Standalone Lean 4 (v4.37.1) formalization accompanying the paper *"Limiting Proportions of Fix-Free and Symmetric Prefix Length Spectra at a Fixed Kraft Sum"*.
 
 ## Build and Verification
 

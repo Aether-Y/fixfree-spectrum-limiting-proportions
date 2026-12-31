@@ -229,7 +229,7 @@ private theorem strictThreeQuarters_eq (q : ℕ) :
 
 private theorem paths_eq (q t n : ℕ) : paths q t n = FixFree.ReturnPaths.paths q t n := by
   induction n using Nat.strong_induction_on generalizing t with
-  | h n ih =>
+  | ind n ih =>
     rw [paths.eq_def, FixFree.ReturnPaths.paths.eq_def]
     split_ifs with h1 h2 h3
     · rfl

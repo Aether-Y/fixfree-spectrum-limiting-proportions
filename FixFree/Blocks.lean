@@ -83,7 +83,7 @@ theorem A_partial_le (q : ℕ) (ht : 0 < t) (hr : 0 < r) (hr1 : r < 1)
     ∑ n ∈ range N, (A q t n : ℝ)*r^n ≤ r^t/(1-r^2/(1-r)) := by
   have hd := sub_pos.mpr hs
   induction N using Nat.strong_induction_on generalizing t with
-  | h N ih =>
+  | ind N ih =>
     by_cases h : N ≤ t
     · rw [sum_eq_zero (fun i hi => by
         rw [A_lt ((mem_range.mp hi).trans_le h), Nat.cast_zero, zero_mul])]
@@ -116,7 +116,11 @@ theorem A_partial_le (q : ℕ) (ht : 0 < t) (hr : 0 < r) (hr1 : r < 1)
           exact div_le_div_of_nonneg_right (geo hr hr1 _) hd.le
       _ = _ := by
         unfold d
-        field_simp
+        have h1r : (1 : ℝ) - r ≠ 0 := sub_ne_zero.mpr hr1.ne'
+        have h1rr : (1 : ℝ) - r - r ^ 2 ≠ 0 := by
+          have : r ^ 2 < 1 - r := (div_lt_one (sub_pos.mpr hr1)).mp hs
+          linarith
+        field_simp [h1r, h1rr]
         ring
 
 theorem A_majorant (q : ℕ) (ht : 0 < t) (hr : 0 < r) (hr1 : r < 1)

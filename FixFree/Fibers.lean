@@ -72,7 +72,12 @@ theorem fiber_card (hq : 2 ≤ q) (b : Spec → Prop) (a s n : ℕ) :
 theorem unrestricted_card (hq : 2 ≤ q) (a s n : ℕ) :
     exactCount q a s anySpec (grid q a n) =
       ∑ ν ∈ heads q a s, (B q (a-scaledMass q ν) (n+initialWeight q ν) : ℝ) := by
-  simp [fiber_card hq, fiber, anySpec, B]
+  rw [fiber_card hq]
+  apply Finset.sum_congr rfl
+  intro ν _
+  simp only [fiber, B]
+  congr 2
+  exact Finset.filter_true_of_mem (fun _ _ => trivial)
 end
 end FixFree
 

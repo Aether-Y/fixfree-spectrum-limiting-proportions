@@ -58,8 +58,9 @@ theorem divergent {L G : ℕ → ℝ} (hl : ∀ n, 0 ≤ L n) (hn : ∀ n, 0 ≤
     simpa only [tsum_mul_left] using hs.summable.mul_right (∑' i, G i)
   have cv := (summable_sum_mul_range_of_summable_mul prod).hasSum
   rw [← hs.summable.tsum_mul_tsum_eq_tsum_sum_range sg prod,hs.tsum_eq,one_mul] at cv
-  have hi : HasSum impulse 1 := by simpa [impulse] using
-    (hasSum_ite_eq (0:ℕ) (1:ℝ))
+  have hi : HasSum impulse 1 := by
+    change HasSum (fun i : ℕ => if i = 0 then (1 : ℝ) else 0) 1
+    exact hasSum_ite_eq (0:ℕ) (1:ℝ)
   have hu := hi.add cv
   change HasSum (fun n => impulse n + conv L G n) (1 + ∑' i, G i) at hu
   rw [← show G = (fun n => impulse n + conv (L) (G) n)

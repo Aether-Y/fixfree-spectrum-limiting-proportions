@@ -43,7 +43,7 @@ theorem fiber_firstFailure_coeff (q a n : ℕ) (b : Spec → Prop) (ν : List �
         (fiber q a n b ν).card := by
   have hstart (xs : List ℕ) (hx : xs ∈ (fiber q a n b ν).toList) :
       prefixPassesBool q b ν 0 xs = true := by
-    simp only [prefixPassesBool, decide_eq_true_eq, prefixPassesQ]
+    rw [prefixPassesBool, decide_eq_true_eq]
     intro j hj
     have : j = 0 := by omega
     subst j
@@ -51,12 +51,13 @@ theorem fiber_firstFailure_coeff (q a n : ℕ) (b : Spec → Prop) (ν : List �
   have hdown (i : ℕ) (xs : List ℕ)
       (h : prefixPassesBool q b ν (i+1) xs = true) :
       prefixPassesBool q b ν i xs = true := by
-    simp only [prefixPassesBool, decide_eq_true_eq, prefixPassesQ] at h ⊢
+    rw [prefixPassesBool, decide_eq_true_eq] at h ⊢
     intro j hj
     exact h j (by omega)
   have hp := FixFree.firstFailurePartition
     (xs := (fiber q a n b ν).toList)
     (A := prefixPassesBool q b ν) hstart hdown N
+  unfold failureStep at hp
   simpa using hp
 
 end

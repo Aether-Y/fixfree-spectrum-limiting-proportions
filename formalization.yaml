@@ -9,12 +9,10 @@ project:
     symmetric prefix codes, first-palindrome capacity dichotomy, explicit Perron root
     enclosures, and quantitative separation bounds for fixed-Kraft-sum length spectra.
   authors:
-    - name: "Yuxiang Yang"
-      orcid: "0009-0006-9368-2558"
+    - "Yuxiang Yang"
   license: "Apache-2.0"
   responsible_maintainers:
-    - name: "Yuxiang Yang"
-      orcid: "0009-0006-9368-2558"
+    - "Yuxiang Yang"
 
 classification:
   arxiv:
@@ -31,7 +29,7 @@ sources:
     title: "Limiting Proportions of Fix-Free and Symmetric Prefix Length Spectra at a Fixed Kraft Sum"
     authors:
       - "Yuxiang Yang"
-    notes: "Companion Hexagon manuscript; formalization and paper were developed jointly."
+    note: "Companion Hexagon manuscript; formalization and paper were developed jointly."
 
 status:
   scope: "Complete formalization of all four main results (Theorems 1.1-1.3 and Proposition 1.4)."
@@ -41,22 +39,35 @@ status:
 
 automation:
   methods:
-    - "agent"
-    - "manual"
-  spend_usd: 0
+    - method: "agent"
+      models:
+        - "OpenAI Codex"
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted proof exploration, Lean 4 formalization, and module-system refactoring"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Iterative proof exploration, Lean 4 formalization, and statement-fidelity auditing"
+    - method: "manual"
+      models: []
+      framework: "n/a"
+      tool_setup: "Human oversight, scope selection, and specification review"
+  spend_usd: "subscription-based"
   notes: >-
     OpenAI Codex and Antigravity (Gemini) assisted with proof exploration, Lean 4
     formalization, module-system refactoring, and exposition editing; all statements
-    and proofs were verified by Lean 4.29.1 and reviewed by the human author.
+    and proofs were verified by Lean 4.37.1 and lake comparator.
 
 fidelity:
   divergences: "none known"
 
 review:
-  status: "author-reviewed"
+  status: "agent-reviewed"
   reviewers:
-    - "Yuxiang Yang"
-  notes: "Independent referee, missing-citation, and 3-way fidelity audit completed prior to submission."
+    - "Antigravity (Gemini) independent read-only referee subagent"
+  notes: "Independent agent referee, missing-citation, 3-way fidelity audit, and local lake comparator verification completed prior to submission."
 
 alignment:
   namespace: "FixFreeSpec"
@@ -108,4 +119,4 @@ alignment:
       note: "Marker-wrapping lower bound on f(q, kappa) - p(q, kappa)."
 
 acknowledgements: >-
-  Built on Mathlib (v4.29.1) and Lean 4.29.1.
+  Built on Mathlib (v4.37.1) and Lean 4.37.1.

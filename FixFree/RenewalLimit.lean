@@ -121,7 +121,8 @@ theorem renewal_limit (h : ∀ i, 0 ≤ R i) (hz : R 0 = 0)
   let a := (1 + (1/2)*1) / (∑' i, T i)
   let B := fun i => impulse i + (1/2)*R i - a*T i
   have hi : HasSum impulse 1 := by
-    simpa [impulse] using (hasSum_ite_eq (0 : ℕ) (1 : ℝ))
+    change HasSum (fun i : ℕ => if i = 0 then (1 : ℝ) else 0) 1
+    exact hasSum_ite_eq (0 : ℕ) (1 : ℝ)
   have sb : HasSum B 0 := by
     have e := (hi.add (hs.mul_left (1/2))).sub (st.hasSum.mul_left a)
     rw [show a * (∑' i, T i) = 1 + (1/2)*1 from div_mul_cancel₀ _ pos.ne', sub_self] at e

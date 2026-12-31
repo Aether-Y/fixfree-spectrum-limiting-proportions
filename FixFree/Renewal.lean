@@ -22,7 +22,7 @@ theorem lag_contraction {x e : ℕ → ℝ} {a r C δ : ℝ}
   have he : K*δ = C := div_mul_cancel₀ _ hd.ne'
   refine ⟨K,hk,Eventually.of_forall fun n => ?_⟩
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     let S := ∑ i ∈ Finset.range n, e i * (x (n-1-i) - a)
     have bound : |S| ≤ (1-δ)*(K*r^n) := by
       refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
